@@ -23,8 +23,6 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))  # lets Python find clean.py (the model uses it) and technical_checks.py
 
-import joblib
-
 import technical_checks as checks
 
 MODEL_PATH = HERE / "model" / "detector.joblib"
@@ -119,6 +117,8 @@ def main():
     sys.stdout.reconfigure(errors="replace")
     if not MODEL_PATH.exists():
         sys.exit("No trained model yet: run train.py first.")
+    import joblib  # imported here, so the tests can import this file without it
+
     # Only load a model file you made yourself: loading a .joblib file
     # can run code hidden inside it.
     model = joblib.load(MODEL_PATH)

@@ -1,5 +1,7 @@
 # Phishing detector
 
+[![Tests](https://github.com/Matthias743/phishing-detector/actions/workflows/tests.yml/badge.svg)](https://github.com/Matthias743/phishing-detector/actions/workflows/tests.yml)
+
 Tells phishing emails from normal ones, in English and in French. A machine learning model trained from scratch reads the words, and technical checks look at who really sent the email and where its links lead. It's a learning project. It uses no external AI service and runs locally with Python and scikit-learn.
 
 ## How it works
@@ -63,6 +65,16 @@ Sender, links and attachments:
 Verdict: PHISHING
   A technical check found a clear sign of phishing.
 ```
+
+## Tests
+
+The tests check the technical checks and the verdict rules on made-up emails, including the ones in `samples/`. They need neither the model nor the data, only Python:
+
+```powershell
+.venv\Scripts\python -m unittest
+```
+
+GitHub Actions runs them on every push and pull request.
 
 ## Results
 

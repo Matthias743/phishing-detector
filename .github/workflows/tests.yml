@@ -1,0 +1,23 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false  # the tests never push anything
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      # The tests only use the standard library: no model, no data, nothing to install.
+      - name: Run the tests
+        run: python -m unittest -v

@@ -257,6 +257,7 @@ class _Links(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         if tag == "a":
+            self._end_link()  # a link left open: browsers end it when the next one starts
             self._href = dict(attrs).get("href") or ""
             self._shown = []
 
@@ -265,7 +266,15 @@ class _Links(HTMLParser):
             self._shown.append(data)
 
     def handle_endtag(self, tag):
-        if tag == "a" and self._href is not None:
+        if tag == "a":
+            self._end_link()
+
+    def close(self):
+        super().close()
+        self._end_link()  # a link never closed still works in a browser
+
+    def _end_link(self):
+        if self._href is not None:
             self.links.append((self._href, " ".join("".join(self._shown).split())))
             self._href = None
 
@@ -281,6 +290,7 @@ def find_links(message, text):
     if html is not None:
         parser = _Links()
         parser.feed(part_text(html))
+        parser.close()
         return parser.links
     return [(url, "") for url in _URL_IN_TEXT.findall(text)]
 
@@ -294,6 +304,19 @@ def _real_target(url):
     if host in ("google.com", "www.google.com") and parts.path == "/url":
         return parse_qs(parts.query).get("q", [url])[0]
     return url
+
+
+def _shown_host(shown):
+    """The host of the web address a link's text starts with, if it starts
+    with one: "www.nuvio.example (espace client)" -> "www.nuvio.example"."""
+    address = _SHOWN_ADDRESS.match(shown)
+    if not address:
+        return None
+    address = address.group(0)  # the address alone, without the words after it
+    try:
+        return urlsplit(address if "://" in address else "http://" + address).hostname
+    except ValueError:  # text that only looks like an address
+        return None
 
 
 def _is_ip_address(host):
@@ -313,11 +336,9 @@ def check_links(links, trusted=None):
         try:
             parts = urlsplit(_real_target(url.strip()))
             host = parts.hostname
-            shown_host = None
-            if _SHOWN_ADDRESS.match(shown):
-                shown_host = urlsplit(shown if "://" in shown else "http://" + shown).hostname
         except ValueError:  # a malformed address
             continue
+        shown_host = _shown_host(shown)
         if parts.scheme not in ("http", "https") or not host:
             continue  # not a web link (mailto:, tel:...)
         site = registered_domain(host)
