@@ -1,0 +1,12 @@
+Subject: Your account has been suspended
+
+Dear customer,
+
+We detected unusual activity on your account. To avoid permanent suspension, you must verify your identity within 24 hours.
+
+Click here to confirm your password and billing information:
+http://account-verify.example/login
+
+If you do not respond, your account will be closed and your money will be lost.
+
+Security Team

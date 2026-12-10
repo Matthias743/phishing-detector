@@ -1,0 +1,20 @@
+Authentication-Results: mx.google.com;
+       spf=fail (google.com: domain of factures@nuvio.example does not designate 203.0.113.47 as permitted sender) smtp.mailfrom=factures@nuvio.example;
+       dmarc=fail (p=QUARANTINE sp=QUARANTINE dis=QUARANTINE) header.from=nuvio.example
+From: Nuvio <factures@nuvio.example>
+Reply-To: factures@nuvio-clients.example
+To: etudiant@example.org
+Subject: =?utf-8?q?Votre_facture_de_d=C3=A9cembre_est_disponible?=
+Date: Thu, 10 Dec 2026 07:42:00 +0100
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+<html><body>
+<p>Bonjour,</p>
+<p>Votre facture de décembre (39,90 CHF) est disponible dans votre espace client.
+Le montant sera prélevé le 20 décembre sur votre compte, vous n'avez rien à faire.</p>
+<p><a href="http://nuvio-clients.example/connexion">Voir ma facture</a></p>
+<p>Merci de votre confiance,<br>Le service client Nuvio</p>
+<p><a href="http://nuvio-clients.example/connexion">www.nuvio.example</a></p>
+</body></html>

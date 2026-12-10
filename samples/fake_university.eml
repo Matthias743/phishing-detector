@@ -1,0 +1,14 @@
+From: "IT Service Desk" <it-support@univ-helpdesk.example>
+To: student@example.org
+Subject: Action required: your student email will be deactivated
+Date: Thu, 10 Dec 2026 08:12:00 +0100
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>Dear student,</p>
+<p>As part of the university's annual security upgrade, all student accounts must be revalidated.
+Your mailbox will be deactivated in 48 hours unless you confirm your login details.</p>
+<p><a href="http://univ-helpdesk.example/revalidate">Revalidate my account</a></p>
+<p>Thanks for your understanding,<br>IT Service Desk</p>
+</body></html>

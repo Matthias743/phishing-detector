@@ -1,0 +1,12 @@
+Objet : Votre compte a été suspendu
+
+Bonjour,
+
+Nous avons détecté une activité inhabituelle sur votre compte. Pour éviter sa fermeture définitive, vous devez confirmer votre identité sous 24 heures.
+
+Cliquez ici pour vérifier votre mot de passe et vos informations bancaires :
+http://verification-compte.example/connexion
+
+Sans réponse de votre part, votre compte sera fermé.
+
+Le service sécurité
